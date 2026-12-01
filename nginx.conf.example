@@ -1,0 +1,20 @@
+server {
+    listen 80;
+    server_name api.example.com;
+    root /var/www/html;
+    index index.php;
+
+    location /api/ {
+        try_files $uri $uri/ /api/index.php?tur=$uri&$query_string;
+    }
+
+    location ~ \.php$ {
+        include fastcgi_params;
+        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+
+    location ~ /\. {
+        deny all;
+    }
+}

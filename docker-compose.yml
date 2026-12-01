@@ -1,0 +1,28 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      DB_DRIVER: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: autocreate
+      DB_USER: apiuser
+      DB_PASS: apipass
+      API_DEBUG: "true"
+      CORS_ENABLED: "true"
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: autocreate
+      MYSQL_USER: apiuser
+      MYSQL_PASSWORD: apipass
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./api/hascoding_api_auth.sql:/docker-entrypoint-initdb.d/01-auth.sql:ro

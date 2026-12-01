@@ -1,25 +1,19 @@
 <?php
 
+declare(strict_types=1);
 
-// Database Config
-$host = "localhost";
-$user = "root";
-$pass = "";
-$dbname = "autocreate";
+use Hascoding\WebApi\Config;
+use Hascoding\WebApi\Database;
 
-try
-{
-    $baglan = new PDO('mysql:host='.$host.';dbname='.$dbname, $user,$pass);
-}catch (Exception $e)
-{
-    echo $e->getMessage();
-}
+/**
+ * Legacy configuration bridge.
+ * Prefer configuring connection settings in the project root `.env` file.
+ * Values below are used only when `.env` does not override them.
+ */
+return static function (string $rootDir): array {
+    $envFile = $rootDir . DIRECTORY_SEPARATOR . '.env';
+    $config = new Config([], is_file($envFile) ? $envFile : null);
+    $db = Database::fromConfig($config);
 
-
-
-// Config
-
-$perpageitem = 10;
-
-
-?>
+    return [$config, $db];
+};

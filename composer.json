@@ -1,11 +1,9 @@
 {
     "name": "hascoding/webapi",
-    "description": "PHP Automatic Crud Operations",	
+    "description": "PHP Automatic CRUD Operations Web API with automatic schema inspection, RBAC auth, filtering, relations, and OpenAPI docs",
     "license": "GPL-3.0-or-later",
-	"type": "project",
-	"minimum-stability": "dev",
-	"prefer-stable": true ,
-    "homepage" : "https://hasaneryilmaz.net",
+    "type": "project",
+    "homepage": "https://hasaneryilmaz.net",
     "authors": [
         {
             "name": "HASAN ERYILMAZ",
@@ -13,11 +11,25 @@
         }
     ],
     "require": {
-		"php": ">=7.4"
-	},
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-json": "*"
+    },
     "require-dev": {
-        "php": ">=7.4"
+        "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Hascoding\\WebApi\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Hascoding\\WebApi\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "serve": "php -S 127.0.0.1:8000 router.php"
     }
-	
-	
 }

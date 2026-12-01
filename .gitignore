@@ -1,0 +1,9 @@
+/vendor/
+/.env
+/storage/cache/*.json
+/storage/logs/*.log
+/storage/ratelimit/*.json
+/.phpunit.result.cache
+composer.lock
+.DS_Store
+Thumbs.db
